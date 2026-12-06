@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perpustakaan Materi</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{--lime:#b8ff5c;--on-accent:#1e1e1e;--ink:#1e1e1e;--surface:#fff;--outer:#aeaeae;--soft:#f2f2f2;--muted:#5d5d5d;--line:#1e1e1e;--btn:#1e1e1e;--btn-ink:#fff;--dark:#1e1e1e;--dark-ink:#fff;
+--mono:'Space Mono',ui-monospace,Menlo,monospace;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--outer:#0c0c0c;--surface:#171717;--ink:#f1f1f1;--soft:#232323;--muted:#a8a8a8;--line:#f1f1f1;--btn:var(--lime);--btn-ink:var(--on-accent);--dark:#262626;--dark-ink:#f1f1f1}}
+:root[data-theme="dark"]{--outer:#0c0c0c;--surface:#171717;--ink:#f1f1f1;--soft:#232323;--muted:#a8a8a8;--line:#f1f1f1;--btn:var(--lime);--btn-ink:var(--on-accent);--dark:#262626;--dark-ink:#f1f1f1}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--outer);color:var(--ink);font-family:'Space Grotesk',system-ui,sans-serif;padding:24px 16px}
+[hidden]{display:none!important}
+button{font:14px var(--mono);border:2px solid var(--line);background:transparent;color:var(--ink);padding:10px 16px;border-radius:12px;cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+.primary,.btn{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
+.btn{padding:15px 24px;text-decoration:none;display:inline-block}
+.btn-o{font:14px var(--mono);border:2px solid var(--line);background:transparent;color:var(--ink);padding:11px 20px;border-radius:12px;cursor:pointer;text-decoration:none;display:inline-block}
+.hl{background:var(--lime);color:var(--on-accent);padding:0 8px;border-radius:5px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.shell{max-width:1180px;margin:0 auto;background:var(--surface);border-radius:48px;padding:36px 56px 56px}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:22px}
+.logo svg{width:30px;height:30px}
+.links{display:flex;align-items:center;gap:28px;font:14px var(--mono)}
+.links .l{background:none;border:0;padding:0;font:inherit;color:inherit}
+.rt{font-weight:700;max-width:38vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.hero{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:24px;margin-top:56px}
+.hero h1{font-size:clamp(2rem,4.4vw,3.4rem);line-height:1.2;font-weight:500;margin:0 0 26px}
+.hero p{font-size:15px;line-height:1.6;max-width:390px;margin:0 0 28px}
+.hero svg{width:100%;height:auto;color:var(--ink)}
+.strip{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px 28px;margin:64px 0 0;font-size:clamp(1.1rem,2.4vw,1.7rem);font-weight:700;color:var(--muted)}
+
+.sec{display:flex;align-items:center;gap:28px;margin:88px 0 36px}
+.sec h2{margin:0;font-size:2rem;font-weight:500}
+.sec p{margin:0;max-width:430px;font-size:14px;line-height:1.5}
+.tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;font:13px var(--mono);color:var(--muted)}
+
+#grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.card{position:relative;display:flex;justify-content:space-between;gap:12px;min-height:230px;border-radius:30px;padding:28px;text-decoration:none;text-align:left;font-family:inherit;transition:transform .15s}
+.card:hover{transform:translateY(-3px)}
+.card.light{background:var(--surface);color:var(--ink);border:2px solid var(--line);box-shadow:0 8px 0 var(--line)}
+.card.dark{background:var(--dark);color:var(--dark-ink);border:2px solid var(--dark)}
+.card.dark .hl{background:#fff;color:#1e1e1e}
+.card .ct{display:flex;flex-direction:column;gap:12px;flex:1;min-width:0}
+.card h3{margin:0;font-size:1.35rem;font-weight:500;line-height:1.5}
+.card p{margin:0;font-size:13px;line-height:1.5;opacity:.75}
+.more{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:10px;font-size:13px}
+.go{width:34px;height:34px;border-radius:50%;background:#1e1e1e;color:var(--lime);display:grid;place-items:center;font-style:normal;font-size:16px;box-shadow:0 0 0 1px var(--line)}
+.card.dark .go{background:#fff;color:#1e1e1e}
+.art{display:flex;align-items:center}
+.art svg{width:150px;height:auto}
+.card .x{position:absolute;top:12px;right:12px;padding:2px 9px;border-radius:8px;font-size:13px;color:inherit;border:1px solid currentColor;opacity:.55}
+.card .x:hover{opacity:1}
+.card.add{justify-content:center;align-items:center;font:16px var(--mono);border:2px dashed var(--line);background:transparent;color:var(--ink);box-shadow:none}
+
+.cta{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:20px;background:var(--soft);border-radius:36px;padding:48px;margin-top:90px;overflow:hidden}
+.cta h2{margin:0 0 12px;font-size:1.6rem;font-weight:500}
+.cta p{margin:0 0 26px;font-size:14px;line-height:1.55;max-width:360px}
+.cta svg{width:100%;height:auto}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);background:var(--dark);color:var(--dark-ink);border-radius:36px;padding:44px 12px}
+.steps>div{padding:0 32px;border-left:1px solid #555;font-size:14px;line-height:1.6;display:flex;flex-direction:column;gap:18px}
+.steps>div:first-child{border-left:0}
+.steps button{background:none;border:0;color:var(--lime);padding:0;text-align:left;margin-top:auto}
+.foot{margin-top:56px;text-align:center;font:12px var(--mono);color:var(--muted)}
+
+main{display:flex;justify-content:center;perspective:1600px;padding:36px 0 12px}
+#sheet{width:min(620px,100%);height:min(72dvh,740px);background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:30px;box-shadow:0 8px 0 var(--line);padding:36px 40px;overflow-y:auto;line-height:1.65;font-size:17px}
+#sheet.cover{display:flex;flex-direction:column;justify-content:center;text-align:center}
+#sheet.raw{width:min(960px,100%);height:min(80dvh,900px);padding:0;overflow:hidden;background:#fff}
+#sheet.raw iframe{width:100%;height:100%;border:0;display:block}
+#sheet h1{font-size:2.3rem;font-weight:500;line-height:1.25;margin:0 0 .5em}
+#sheet.cover h1{display:table;margin:0 auto .5em;background:var(--lime);color:var(--on-accent);padding:2px 14px;border-radius:8px}
+#sheet h2{display:inline-block;background:var(--lime);color:var(--on-accent);padding:2px 10px;border-radius:6px;font-size:1.6rem;font-weight:500;margin:0 0 .7em}
+#sheet h3{font-size:1.15rem;margin:1em 0 .3em}
+#sheet p{margin:.6em 0}
+#sheet ul,#sheet ol{padding-left:1.4em}
+#sheet blockquote{margin:.8em 0;padding:.5em 1em;border-left:5px solid var(--lime);background:var(--soft);border-radius:0 10px 10px 0}
+#sheet code{background:var(--soft);padding:1px 6px;border-radius:4px;font:.88em var(--mono)}
+.pager{display:flex;justify-content:center;align-items:center;gap:16px;padding:22px 0 0;font:13px var(--mono);color:var(--muted)}
+
+#editor,#themePanel{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+#editor.open,#themePanel.open{display:flex}
+#box,#tbox{background:var(--surface);color:var(--ink);border:2px solid var(--line);border-radius:28px;padding:24px;width:min(720px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px;font:14px 'Space Grotesk',system-ui,sans-serif}
+input,textarea{width:100%;background:var(--soft);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px;font:14px 'Space Grotesk',system-ui,sans-serif}
+textarea{min-height:260px;resize:vertical;font:13px var(--mono)}
+#box .row{display:flex;gap:8px;justify-content:flex-end}
+#box small{color:var(--muted);line-height:1.5}
+#status{font-size:13px;color:var(--muted);min-height:1.3em}
+
+#tbox{width:min(460px,100%)}
+#tbox label{font-weight:700;font-size:13px}
+#tbox .row{display:flex;gap:8px;justify-content:flex-end}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button.on{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.sw{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sw button{width:32px;height:32px;padding:0;border-radius:50%}
+.sw button.on{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--ink)}
+.prow{display:flex;justify-content:space-between;align-items:center;gap:12px}
+input[type=color]{width:56px;height:38px;padding:2px;cursor:pointer}
+.ic{padding:9px 12px}
+.tagbar{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.tagbar:empty{display:none}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px}
+.tg{font:13px var(--mono);border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:7px 16px;cursor:pointer}
+.tg.on{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
+.tg.sm{font-size:12px;padding:2px 10px;border:1px solid currentColor;opacity:.8;cursor:default}
+.ctags{display:flex;flex-wrap:wrap;gap:6px}
+@media(max-width:760px){
+.shell{padding:22px 20px 32px;border-radius:30px}
+.links .l{display:none}
+.hero,.cta{grid-template-columns:1fr}
+.hero{margin-top:32px}
+#grid{grid-template-columns:1fr}
+.steps{grid-template-columns:1fr;gap:26px;padding:32px 8px}
+.steps>div{border-left:0;border-top:1px solid #555;padding:24px 20px 0}
+.steps>div:first-child{border-top:0;padding-top:0}
+.sec{flex-direction:column;align-items:flex-start;gap:12px;margin:56px 0 28px}
+.cta{padding:28px}
+.card{padding:22px}
+#sheet{padding:26px 22px;border-radius:24px}
+}
+</style>
+</head>
+<body>
+
+<div class="shell">
+<section id="home">
+  <div class="top">
+    <div class="logo"><svg viewBox="-24 -24 48 48"><path d="M0-22 5-5 22 0 5 5 0 22-5 5-22 0-5-5z" fill="currentColor"/></svg> Pustaka</div>
+    <div class="links">
+      <button class="l" data-scroll="sec-tentang">Tentang</button>
+      <button class="l" data-scroll="sec-materi">Materi</button>
+      <button class="l" data-scroll="sec-cara">Cara kerja</button>
+      <button class="btn-o ic" data-theme-open aria-label="Tema" title="Tema">🎨</button>
+      <button class="btn-o" id="addBtn">Tambah materi</button>
+    </div>
+  </div>
+
+  <div class="hero" id="sec-tentang">
+    <div>
+      <h1>Menjelajahi ilmu dengan cara yang lebih menyenangkan</h1>
+      <p>Pustaka adalah perpustakaan materi interaktif. Baca materi sebagai buku yang bisa dibalik, atau tambahkan materimu sendiri dari file HTML, PDF, atau teks.</p>
+      <button class="btn" data-scroll="sec-materi">Mulai membaca</button>
+    </div>
+    <svg viewBox="0 0 520 420" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="1" opacity=".7" transform="rotate(28 260 220)"><ellipse cx="260" cy="220" rx="235" ry="64"/><ellipse cx="260" cy="220" rx="212" ry="50"/><ellipse cx="260" cy="220" rx="190" ry="38"/></g>
+      <g transform="rotate(-14 260 210)" stroke="currentColor" stroke-width="3" stroke-linejoin="round">
+        <path d="M260 140C220 120 170 124 130 140V270C170 254 220 250 260 272Z" fill="var(--surface)"/>
+        <path d="M260 140C300 120 350 124 390 140V270C350 254 300 250 260 272Z" fill="var(--lime)"/>
+        <path d="M260 140V272" fill="none"/>
+        <path d="M160 170h70M160 192h60M160 214h66" fill="none" stroke-width="2.5"/>
+      </g>
+      <circle cx="120" cy="90" r="20" fill="currentColor"/><circle cx="170" cy="120" r="9" fill="var(--lime)"/>
+      <circle cx="410" cy="62" r="28" fill="currentColor"/><path d="M398 62l9 9 16-18" stroke="var(--surface)" stroke-width="4" fill="none"/>
+      <circle cx="472" cy="100" r="28" fill="var(--lime)" stroke="currentColor" stroke-width="2"/><path d="M462 100h20M472 90v20" stroke="currentColor" stroke-width="4"/>
+      <circle cx="466" cy="176" r="24" fill="currentColor"/><path d="M458 164l20 12-20 12z" fill="var(--surface)"/>
+      <circle cx="446" cy="256" r="28" fill="var(--lime)" stroke="currentColor" stroke-width="2"/><path d="M446 242a10 10 0 0 1 10 10c0 8-10 20-10 20s-10-12-10-20a10 10 0 0 1 10-10z" fill="currentColor"/>
+      <path d="M0-30 7-7 30 0 7 7 0 30-7 7-30 0-7-7z" transform="translate(150 330)" fill="currentColor"/>
+      <path d="M0-14 3-3 14 0 3 3 0 14-3 3-14 0-3-3z" transform="translate(330 372)" fill="currentColor"/>
+      <circle cx="400" cy="352" r="7" fill="var(--lime)"/>
+    </svg>
+  </div>
+
+
+  <div class="sec" id="sec-materi"><h2><span class="hl">Materi</span></h2><p>Pilih materi yang ingin kamu baca. Setiap materi tampil sebagai buku yang bisa dibalik halamannya.</p></div>
+  <div class="tagbar" id="tagBar"></div>
+  <div class="tools"><span id="total"></span><button id="restoreBtn" hidden>↺ Pulihkan materi bawaan</button></div>
+  <div id="grid"></div>
+
+    <div class="sec" id="sec-cara"><h2><span class="hl">Cara kerja</span></h2><p>Tiga langkah sederhana dari memilih materi sampai mengelola koleksimu.</p></div>
+  <div class="steps">
+    <div><span>Pilih materi dari beranda, lalu baca sebagai buku. Balik halaman dengan tombol, panah keyboard, atau geser di layar.</span><button data-scroll="sec-materi">Mulai membaca ↗</button></div>
+    <div><span>Klik Tambah materi di kanan atas untuk memasukkan file HTML, PDF, atau teks, lengkap dengan tag pilihanmu. Tampilan asli HTML bisa dipertahankan.</span></div>
+    <div><span>Materi yang tidak diperlukan bisa dihapus kapan saja, dan materi bawaan bisa dipulihkan lagi.</span><button data-scroll="sec-materi">Lihat daftar materi ↗</button></div>
+  </div>
+  <div class="foot">Pustaka · perpustakaan materi interaktif</div>
+</section>
+
+<section id="reader" hidden>
+  <div class="top">
+    <div class="logo"><svg viewBox="-24 -24 48 48"><path d="M0-22 5-5 22 0 5 5 0 22-5 5-22 0-5-5z" fill="currentColor"/></svg> Pustaka</div>
+    <div class="links"><span class="rt" id="title"></span><button class="btn-o ic" data-theme-open aria-label="Tema" title="Tema">🎨</button><a class="btn-o" href="#">← Beranda</a></div>
+  </div>
+  <main><article id="sheet"></article></main>
+  <nav class="pager"><button class="btn" id="prev">◀ Sebelumnya</button><span id="count"></span><button class="btn" id="next">Berikutnya ▶</button></nav>
+</section>
+</div>
+
+<div id="themePanel"><div id="tbox">
+  <strong>Tema tampilan</strong>
+  <label>Mode</label>
+  <div class="seg" id="modeSeg"><button data-mode="auto">Otomatis</button><button data-mode="light">☀ Terang</button><button data-mode="dark">☾ Gelap</button></div>
+  <label>Warna aksen</label>
+  <div class="sw" id="accentSw"></div>
+  <div class="prow"><label for="cAccent">Warna aksen kustom</label><input type="color" id="cAccent"></div>
+  <div class="prow"><label for="cOuter">Warna latar luar</label><input type="color" id="cOuter"></div>
+  <div class="prow"><label for="cDark">Warna kartu gelap</label><input type="color" id="cDark"></div>
+  <small>Pilihanmu tersimpan di browser ini.</small>
+  <div class="row"><button id="themeReset">Kembalikan bawaan</button><button class="primary" id="themeClose">Selesai</button></div>
+</div></div>
+<div id="editor"><div id="box">
+  <strong>Tambah materi baru</strong>
+  <input id="newTitle" placeholder="Judul materi">
+  <label style="font-weight:700;font-size:13px">Tag (pilih yang ada atau buat sendiri)</label>
+  <div class="tagrow" id="tagPick"></div>
+  <input id="newTag" placeholder="Tag baru, tekan Enter atau koma">
+  <div class="row" style="justify-content:flex-start"><button id="pickBtn" type="button">📎 Ambil dari file (.html, .pdf, .txt, .md)</button><input id="file" type="file" accept=".html,.htm,.pdf,.txt,.md" hidden><label style="font-size:13px;display:flex;gap:6px;align-items:center"><input type="checkbox" id="keepOrig" checked style="width:auto"> Pertahankan tampilan asli HTML</label></div>
+  <small>Pisahkan halaman dengan baris <code>---</code> atau judul <code>## </code>. Baris berawalan <code># </code> jadi sampul. Dukung <code>- daftar</code>, <code>1. bernomor</code>, <code>&gt; kutipan</code>, <code>**tebal**</code>, <code>`kode`</code>. Atau salin teks langsung ke kolom di bawah. Teks tanpa penanda halaman dibagi otomatis. Materi tambahan tersimpan di browser ini saja.</small>
+  <textarea id="newText" placeholder="# Judul sampul&#10;---&#10;## Bab 1&#10;Isi materi..."></textarea>
+  <div id="status"></div>
+  <div class="row"><button id="cancel">Batal</button><button class="primary" id="save">Simpan</button></div>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+/* ====== DAFTAR MATERI — tambah / ubah di sini ====== */
+const MATERI = [
+{ id:'bilangan-bulat', tags:['Matematika'], title:'Bilangan Bulat', desc:'Mengenal bilangan positif, negatif, nol, dan operasi dasarnya.',
+text:`# Bilangan Bulat
+Materi dasar matematika
+---
+## Apa itu bilangan bulat?
+Bilangan bulat adalah bilangan **positif**, **negatif**, dan **nol**.
+
+- Positif: 1, 2, 3
+- Negatif: -1, -2, -3
+- Nol bukan positif dan bukan negatif
+
+> Garis bilangan membantu membayangkan urutan bilangan.
+## Penjumlahan
+1. Jika tanda sama, jumlahkan lalu pakai tanda yang sama.
+2. Jika tanda beda, kurangkan lalu pakai tanda bilangan yang lebih besar.
+
+Contoh: \`-5 + 3 = -2\`` },
+
+{ id:'pecahan', tags:['Matematika'], title:'Pecahan', desc:'Pembilang, penyebut, dan cara menyederhanakan pecahan.',
+text:`# Pecahan
+Bagian dari keseluruhan
+---
+## Bagian pecahan
+Pecahan ditulis \`a/b\` dengan **a** sebagai pembilang dan **b** sebagai penyebut.
+## Menyederhanakan
+Bagi pembilang dan penyebut dengan FPB keduanya.
+
+Contoh: \`6/8 = 3/4\` (dibagi 2)
+## Menjumlah pecahan
+1. Samakan penyebutnya.
+2. Jumlahkan pembilangnya.
+3. Sederhanakan hasilnya.` },
+
+{ id:'geometri-dasar', tags:['Matematika'], title:'Geometri Dasar', desc:'Titik, garis, sudut, dan bangun datar sederhana.',
+text:`# Geometri Dasar
+Mengenal bentuk di sekitar kita
+---
+## Titik, garis, sudut
+- Titik: menunjukkan posisi
+- Garis: kumpulan titik yang memanjang
+- Sudut: pertemuan dua garis
+
+## Bangun datar
+- Persegi: 4 sisi sama panjang
+- Segitiga: 3 sisi, jumlah sudut 180°
+- Lingkaran: semua titik berjarak sama dari pusat` }
+];
+/* =================================================== */
+
+const $ = id => document.getElementById(id);
+const sheet = $('sheet');
+let pages = [], cur = 0, busy = false;
+
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/`(.+?)`/g,'<code>$1</code>');
+
+function toHTML(md){
+  let html = '', list = null;
+  const close = () => { if(list){ html += `</${list}>`; list = null; } };
+  for(const raw of md.trim().split('\n')){
+    const l = raw.trimEnd(); let m;
+    if(!l.trim()){ close(); continue; }
+    if(m = l.match(/^(#{1,3})\s+(.*)/)){ close(); html += `<h${m[1].length}>${inl(m[2])}</h${m[1].length}>`; }
+    else if(m = l.match(/^[-*]\s+(.*)/)){ if(list!=='ul'){ close(); html+='<ul>'; list='ul'; } html += `<li>${inl(m[1])}</li>`; }
+    else if(m = l.match(/^\d+[.)]\s+(.*)/)){ if(list!=='ol'){ close(); html+='<ol>'; list='ol'; } html += `<li>${inl(m[1])}</li>`; }
+    else if(m = l.match(/^>\s?(.*)/)){ close(); html += `<blockquote>${inl(m[1])}</blockquote>`; }
+    else { close(); html += `<p>${inl(l)}</p>`; }
+  }
+  close(); return html;
+}
+function parse(text){
+  const marked = /^\s*---\s*$/m.test(text) || /^#{1,2} /m.test(text);
+  if(!marked && text.length > 1200){
+    let paras = text.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean);
+    if(paras.length < 3) paras = text.split('\n').map(s => s.trim()).filter(Boolean);
+    const out = []; let buf = '';
+    paras.forEach(p => { if(buf && (buf + p).length > 900){ out.push(buf); buf = ''; } buf += (buf ? '\n\n' : '') + p; });
+    if(buf) out.push(buf);
+    return out.map(s => ({ cover:false, html: toHTML(s) }));
+  }
+  return text.split(/\n\s*---\s*\n|\n(?=## )/).map(s => s.trim()).filter(Boolean)
+    .map(s => ({ cover: /^#\s/.test(s), html: toHTML(s) }));
+}
+
+/* Beranda */
+const ART = [
+ '<svg viewBox="0 0 120 90"><circle cx="58" cy="45" r="26" fill="none" stroke="currentColor" stroke-width="2"/><path d="M58 16l4 9 9 4-9 4-4 9-4-9-9-4 9-4z" fill="currentColor"/><circle cx="98" cy="66" r="8" fill="var(--lime)" stroke="currentColor" stroke-width="1.5"/></svg>',
+ '<svg viewBox="0 0 120 90"><rect x="22" y="22" width="62" height="48" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><rect x="38" y="14" width="62" height="48" rx="6" fill="var(--lime)" stroke="currentColor" stroke-width="2" transform="rotate(8 69 38)"/><path d="M50 36h36M50 46h28" stroke="#1e1e1e" stroke-width="2.5"/></svg>',
+ '<svg viewBox="0 0 120 90"><rect x="18" y="18" width="70" height="46" rx="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M34 64l-4 14 18-14z" fill="currentColor"/><circle cx="42" cy="41" r="4" fill="currentColor"/><circle cx="58" cy="41" r="4" fill="currentColor"/><circle cx="74" cy="41" r="4" fill="currentColor"/><circle cx="98" cy="30" r="10" fill="var(--lime)" stroke="currentColor" stroke-width="1.5"/></svg>',
+ '<svg viewBox="0 0 120 90"><ellipse cx="60" cy="45" rx="46" ry="16" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(-24 60 45)"/><ellipse cx="60" cy="45" rx="36" ry="11" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(-24 60 45)"/><circle cx="60" cy="45" r="13" fill="var(--lime)" stroke="currentColor" stroke-width="2"/><circle cx="102" cy="22" r="5" fill="currentColor"/></svg>'
+];
+let activeTag = null, tagList = [];
+function renderHome(){
+  const all = visible();
+  tagList = [];
+  all.forEach(m => (m.tags || []).forEach(t => { if(!tagList.some(x => sameTag(x, t))) tagList.push(t); }));
+  if(activeTag && !tagList.some(x => sameTag(x, activeTag))) activeTag = null;
+  const list = activeTag ? all.filter(m => (m.tags || []).some(t => sameTag(t, activeTag))) : all;
+  $('tagBar').innerHTML = tagList.length
+    ? `<button class="tg ${activeTag ? '' : 'on'}" data-t="-1">Semua</button>` + tagList.map((t, i) => `<button class="tg ${activeTag && sameTag(t, activeTag) ? 'on' : ''}" data-t="${i}">${esc(t)}</button>`).join('')
+    : '';
+  $('total').textContent = `${list.length} materi${activeTag ? ' · tag ' + activeTag : ''}`;
+  $('restoreBtn').hidden = !hidden.size;
+  $('grid').innerHTML = list.length ? list.map((m, i) => {
+    const dark = (i + (i >> 1)) % 2 === 1, n = (m.pages || parse(m.text)).length;
+    const tg = (m.tags || []).map(t => `<span class="tg sm">${esc(t)}</span>`).join('');
+    return `<a class="card ${dark ? 'dark' : 'light'}" href="#${m.id}"><div class="ct"><h3><span class="hl">${esc(m.title)}</span></h3><p>${esc(m.desc || '')}</p>${tg ? `<span class="ctags">${tg}</span>` : ''}<span class="more"><i class="go">↗</i>${n} halaman</span></div><div class="art">${ART[i % 4]}</div><button class="x" data-del="${m.id}" title="Hapus">×</button></a>`;
+  }).join('') : '<p style="grid-column:1/-1;color:var(--muted)">Belum ada materi di sini. Klik Tambah materi di kanan atas.</p>';
+}
+
+/* Pembaca */
+const SHIM = '<script>(function(){function mk(){var d={};return{getItem:function(k){return k in d?d[k]:null},setItem:function(k,v){d[k]=String(v)},removeItem:function(k){delete d[k]},clear:function(){d={}},key:function(i){return Object.keys(d)[i]||null}}}["localStorage","sessionStorage"].forEach(function(n){try{window[n].getItem("x")}catch(e){try{Object.defineProperty(window,n,{value:mk(),configurable:true})}catch(e2){}}});document.addEventListener("click",function(e){var a=e.target&&e.target.closest?e.target.closest("a[href]"):null;if(!a)return;var h=a.getAttribute("href");if(h&&h.charAt(0)==="#"){e.preventDefault();if(h.length>1){try{location.hash=h.slice(1)}catch(x){var t=document.getElementById(h.slice(1));if(t)t.scrollIntoView()}}}},true)})()<\/script>';
+const withShim = h => /<head[^>]*>/i.test(h) ? h.replace(/<head[^>]*>/i, m => m + SHIM) : h.replace(/^(\s*<!doctype[^>]*>)?/i, m => m + SHIM);
+function show(){
+  const p = pages[cur];
+  sheet.className = p.raw ? 'raw' : p.cover ? 'cover' : '';
+  if(p.raw){ sheet.innerHTML = '<iframe sandbox="allow-scripts allow-popups" title="Halaman materi"></iframe>'; sheet.firstChild.srcdoc = withShim(p.raw); }
+  else sheet.innerHTML = p.html;
+  sheet.scrollTop = 0;
+  $('count').textContent = `Halaman ${cur+1} / ${pages.length}`;
+  $('prev').disabled = cur === 0;
+  $('next').disabled = cur === pages.length - 1;
+}
+function go(n){
+  if(busy || n < 0 || n >= pages.length || n === cur) return;
+  busy = true;
+  const dir = n > cur ? 1 : -1;
+  sheet.style.transition = 'transform .3s ease-in';
+  sheet.style.transform = `rotateY(${-90*dir}deg)`;
+  setTimeout(() => {
+    cur = n; show();
+    sheet.style.transition = 'none';
+    sheet.style.transform = `rotateY(${90*dir}deg)`;
+    void sheet.offsetWidth;
+    sheet.style.transition = 'transform .3s ease-out';
+    sheet.style.transform = 'rotateY(0deg)';
+    setTimeout(() => busy = false, 300);
+  }, 300);
+}
+
+/* Routing berbasis hash: #id-materi membuka materi, kosong = beranda */
+function route(){
+  const m = MATERI.find(x => x.id === location.hash.slice(1) && !hidden.has(x.id));
+  if(m){
+    pages = m.pages ? m.pages.map(raw => ({ raw })) : parse(m.text); cur = 0; busy = false;
+    sheet.style.transition = 'none'; sheet.style.transform = 'none';
+    $('title').textContent = m.title;
+    $('home').hidden = true; $('reader').hidden = false;
+    show();
+  } else {
+    $('reader').hidden = true; $('home').hidden = false;
+    renderHome();
+  }
+}
+window.addEventListener('hashchange', route);
+
+$('prev').onclick = () => go(cur-1);
+$('next').onclick = () => go(cur+1);
+document.addEventListener('keydown', e => {
+  if($('reader').hidden || $('editor').classList.contains('open') || $('themePanel').classList.contains('open')) return;
+  if(e.key === 'ArrowRight') go(cur+1);
+  if(e.key === 'ArrowLeft') go(cur-1);
+  if(e.key === 'Escape') location.hash = '';
+});
+let x0 = null;
+sheet.addEventListener('touchstart', e => x0 = e.touches[0].clientX, {passive:true});
+sheet.addEventListener('touchend', e => {
+  if(x0 === null) return;
+  const dx = e.changedTouches[0].clientX - x0; x0 = null;
+  if(Math.abs(dx) > 60) go(cur + (dx < 0 ? 1 : -1));
+});
+
+/* Tambah materi */
+$('cancel').onclick = () => $('editor').classList.remove('open');
+const status = t => $('status').textContent = t;
+$('addBtn').onclick = () => openEditor();
+$('pickBtn').onclick = () => $('file').click();
+
+/* Simpan materi tambahan di browser ini (aman jika penyimpanan tidak tersedia) */
+const KEY = 'materi-custom';
+
+/* Materi bawaan yang disembunyikan (bisa dipulihkan) */
+const hidden = new Set(), HKEY = 'materi-hidden';
+try{ JSON.parse(localStorage.getItem(HKEY) || '[]').forEach(id => hidden.add(id)); }catch(e){}
+function saveHidden(){ try{ localStorage.setItem(HKEY, JSON.stringify([...hidden])); }catch(e){} }
+const visible = () => MATERI.filter(m => !hidden.has(m.id));
+$('restoreBtn').onclick = () => { hidden.clear(); saveHidden(); renderHome(); };
+function saveCustom(){ try{ localStorage.setItem(KEY, JSON.stringify(MATERI.filter(m => m.custom))); }catch(e){} }
+try{ JSON.parse(localStorage.getItem(KEY) || '[]').forEach(m => { if(m && m.id && (m.text || m.pages)) MATERI.push({ ...m, custom:true }); }); }catch(e){}
+
+/* HTML → teks materi */
+function htmlToMd(src){
+  const doc = new DOMParser().parseFromString(src, 'text/html');
+  const out = []; let h1 = 0;
+  const clean = s => s.replace(/\s+/g, ' ').trim();
+  const inline = n => { let s = ''; n.childNodes.forEach(c => {
+    if(c.nodeType === 3) s += c.textContent;
+    else if(c.nodeType === 1){ const t = c.tagName.toLowerCase();
+      if(['script','style','noscript'].includes(t)) return;
+      const i = inline(c);
+      if((t === 'strong' || t === 'b') && clean(i)) s += ' **' + clean(i) + '** ';
+      else if(t === 'code' && clean(i)) s += ' `' + clean(i) + '` ';
+      else s += i; } }); return s; };
+  const walk = n => n.childNodes.forEach(c => {
+    if(c.nodeType !== 1) return;
+    const t = c.tagName.toLowerCase();
+    if(['script','style','noscript','nav'].includes(t)) return;
+    const x = clean(inline(c));
+    if(/^h[1-6]$/.test(t)){ if(x) out.push(t === 'h1' ? (h1++ ? '## ' : '# ') + x : t === 'h2' ? '## ' + x : '### ' + x); }
+    else if(t === 'ul' || t === 'ol'){ const L = [...c.children].map((li, i) => { const v = clean(inline(li)); return v ? (t === 'ul' ? '- ' : (i + 1) + '. ') + v : ''; }).filter(Boolean); if(L.length) out.push(L.join('\n')); }
+    else if(t === 'blockquote'){ if(x) out.push('> ' + x); }
+    else if(t === 'pre'){ const L = c.textContent.split('\n').filter(l => l.trim()).map(l => '`' + l.trim() + '`'); if(L.length) out.push(L.join('\n\n')); }
+    else if(t === 'hr') out.push('---');
+    else if(t === 'table'){ const L = [...c.querySelectorAll('tr')].map(r => [...r.children].map(d => clean(d.textContent)).join(' | ')).filter(Boolean); if(L.length) out.push(L.join('\n\n')); }
+    else if(t === 'p'){ if(x) out.push(x); }
+    else if(c.querySelector('h1,h2,h3,h4,h5,h6,p,ul,ol,blockquote,pre,table,div,section,article')) walk(c);
+    else if(x) out.push(x);
+  });
+  walk(doc.body);
+  return { title: clean(doc.title || ''), md: out.join('\n\n') };
+}
+
+/* PDF → teks materi (satu halaman PDF = satu halaman buku) */
+async function pdfToMd(buf){
+  if(!window.pdfjsLib) throw new Error('pustaka PDF belum termuat');
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const pdf = await pdfjsLib.getDocument({ data: new Uint8Array(buf), isEvalSupported:false }).promise;
+  const pg = [];
+  for(let i = 1; i <= pdf.numPages; i++){
+    const tc = await (await pdf.getPage(i)).getTextContent();
+    const rows = []; let y = null, cur = '';
+    for(const it of tc.items){
+      const iy = it.transform[5];
+      if(y !== null && Math.abs(iy - y) > 2){ rows.push({ t: cur.trim(), y }); cur = ''; }
+      cur += it.str; y = iy;
+    }
+    if(cur.trim()) rows.push({ t: cur.trim(), y });
+    const gaps = rows.slice(1).map((r, k) => rows[k].y - r.y).filter(g => g > 0);
+    const base = gaps.length ? Math.min(...gaps) : 0;
+    const paras = []; let para = [];
+    rows.forEach((r, k) => {
+      if(k && base && rows[k-1].y - r.y > base * 1.6){ paras.push(para.join(' ')); para = []; }
+      if(r.t) para.push(r.t);
+    });
+    if(para.length) paras.push(para.join(' '));
+    const txt = paras.filter(Boolean).join('\n\n');
+    if(txt) pg.push(txt);
+  }
+  if(!pg.length) throw new Error('PDF tidak berisi teks (mungkin hasil scan)');
+  return pg.join('\n---\n');
+}
+
+/* HTML → halaman dengan tampilan asli (CSS dipertahankan, tiap halaman tampil di bingkai sendiri) */
+let pendingPages = null;
+function htmlToPages(src){
+  const doc = new DOMParser().parseFromString(src, 'text/html');
+  if(doc.querySelector('script')) return { title: (doc.title || '').trim(), pages: [src], interactive: true };
+  const head = doc.head.innerHTML.replace(/<script[\s\S]*?<\/script>/gi, '');
+  const bodyAttrs = [...doc.body.attributes].map(a => a.name + '="' + a.value.replace(/"/g, '&quot;') + '"').join(' ');
+  const skip = n => ['SCRIPT','STYLE','NOSCRIPT'].includes(n.tagName);
+  let box = doc.body; const open = [], close = [];
+  while(true){
+    const kids = [...box.children].filter(k => !skip(k));
+    if(kids.length !== 1 || !kids[0].children.length) break;
+    box = kids[0];
+    const h = box.cloneNode(false).outerHTML, tag = box.tagName.toLowerCase();
+    open.push(h.slice(0, h.length - tag.length - 3)); close.unshift('</' + tag + '>');
+  }
+  const kids = [...box.children].filter(k => !skip(k));
+  const isSec = k => /^(SECTION|ARTICLE)$/.test(k.tagName) || /\b(page|slide|halaman)\b/i.test(k.className);
+  const secMode = kids.filter(isSec).length >= 2;
+  const groups = []; let cur = [];
+  kids.forEach(k => {
+    const brk = secMode ? isSec(k) : /^H[12]$/.test(k.tagName);
+    if(brk && cur.length && (!secMode || cur.some(isSec))){ groups.push(cur); cur = []; }
+    cur.push(k);
+  });
+  if(cur.length) groups.push(cur);
+  const pages = groups.length > 1 ? groups.map(g =>
+    '<!DOCTYPE html><html><head><meta charset="utf-8">' + head + '</head><body ' + bodyAttrs + '>' +
+    open.join('') + g.map(k => k.outerHTML).join('') + close.join('') + '</body></html>') : [src];
+  return { title: (doc.title || '').trim(), pages };
+}
+
+$('file').onchange = async e => {
+  const f = e.target.files[0]; if(!f) return;
+  const ext = f.name.split('.').pop().toLowerCase();
+  let title = f.name.replace(/\.[^.]+$/, '');
+  status('Membaca ' + f.name + '…');
+  try{
+    let md; pendingPages = null;
+    if(ext === 'pdf') md = await pdfToMd(await f.arrayBuffer());
+    else if(ext === 'html' || ext === 'htm'){
+      const src = await f.text();
+      if($('keepOrig').checked){
+        const r = htmlToPages(src); pendingPages = r.pages;
+        $('newText').value = '';
+        if(!$('newTitle').value.trim()) $('newTitle').value = r.title || title;
+        status(r.interactive ? 'HTML interaktif dimuat utuh (skripnya dijalankan). Klik Simpan.' : 'HTML dimuat: ' + r.pages.length + ' halaman, tampilan asli dipertahankan. Klik Simpan.');
+        e.target.value = ''; return;
+      }
+      const r = htmlToMd(src); md = r.md; title = r.title || title;
+    }
+    else md = await f.text();
+    $('newText').value = md;
+    if(!$('newTitle').value.trim()) $('newTitle').value = title;
+    status('Selesai. Periksa teks di bawah, lalu klik Simpan.');
+  }catch(err){ status('Gagal membaca file: ' + err.message + '. Coba salin teksnya langsung.'); }
+  e.target.value = '';
+};
+
+$('save').onclick = () => {
+  const text = $('newText').value.trim();
+  if(!text && !pendingPages){ status('Teks masih kosong.'); return; }
+  const title = $('newTitle').value.trim() || 'Materi tanpa judul';
+  const id = 'materi-' + Date.now().toString(36);
+  $('newTag').value.split(',').forEach(addTag); $('newTag').value = '';
+  const tags = [...selTags];
+  MATERI.push(text ? { id, title, desc: 'Materi tambahan kamu.', text, tags, custom:true }
+                   : { id, title, desc: 'HTML dengan tampilan asli.', pages: pendingPages, tags, custom:true });
+  selTags = [];
+  pendingPages = null;
+  saveCustom();
+  $('newTitle').value = ''; $('newText').value = '';
+  $('editor').classList.remove('open');
+  location.hash = id;
+};
+
+/* Hapus materi tambahan: klik × dua kali */
+$('grid').addEventListener('click', e => {
+  const b = e.target.closest('[data-del]'); if(!b) return;
+  e.preventDefault();
+  if(b.dataset.arm !== '1'){ b.dataset.arm = '1'; b.textContent = 'Hapus?'; setTimeout(() => { b.dataset.arm = ''; b.textContent = '×'; }, 2500); return; }
+  const id = b.dataset.del, i = MATERI.findIndex(m => m.id === id);
+  if(i > -1){ if(MATERI[i].custom) MATERI.splice(i, 1); else hidden.add(id); saveCustom(); saveHidden(); renderHome(); }
+});
+
+document.addEventListener('click', e => {
+  const s = e.target.closest('[data-scroll]');
+  if(s){ $(s.dataset.scroll).scrollIntoView({ behavior:'smooth' }); return; }
+  if(e.target.closest('[data-add]')) openEditor();
+});
+
+/* ===== Tema: mode terang/gelap + warna pilihan pengguna ===== */
+const TKEY = 'materi-tema';
+const tema = { mode:'auto', accent:null, outer:null, dark:null };
+try{ Object.assign(tema, JSON.parse(localStorage.getItem(TKEY) || '{}')); }catch(e){}
+const PRESET = ['#b8ff5c','#5cc8ff','#ffb35c','#ff7ab6','#b48cff','#4fe3c1','#ffe14d'];
+const hex = v => /^#[0-9a-f]{6}$/i.test(v) ? v : '#000000';
+function lum(h){
+  const n = parseInt(h.slice(1), 16);
+  const c = [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); });
+  return .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
+}
+const inkFor = h => lum(h) > .4 ? '#1e1e1e' : '#ffffff';
+function applyTema(){
+  const r = document.documentElement, st = r.style;
+  if(tema.mode === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', tema.mode);
+  const set = (k, v) => v ? st.setProperty(k, v) : st.removeProperty(k);
+  set('--lime', tema.accent); set('--on-accent', tema.accent ? inkFor(tema.accent) : null);
+  set('--outer', tema.outer);
+  set('--dark', tema.dark); set('--dark-ink', tema.dark ? inkFor(tema.dark) : null);
+}
+function saveTema(){ try{ localStorage.setItem(TKEY, JSON.stringify(tema)); }catch(e){} }
+function syncTema(){
+  const cs = getComputedStyle(document.documentElement), g = k => hex(cs.getPropertyValue(k).trim());
+  document.querySelectorAll('#modeSeg button').forEach(b => b.classList.toggle('on', b.dataset.mode === tema.mode));
+  const acc = (tema.accent || g('--lime')).toLowerCase();
+  $('accentSw').innerHTML = PRESET.map(c => `<button data-c="${c}" style="background:${c}" class="${acc === c ? 'on' : ''}" aria-label="${c}"></button>`).join('');
+  $('cAccent').value = acc; $('cOuter').value = g('--outer'); $('cDark').value = g('--dark');
+}
+const change = () => { applyTema(); saveTema(); syncTema(); };
+$('modeSeg').onclick = e => { const b = e.target.closest('[data-mode]'); if(b){ tema.mode = b.dataset.mode; change(); } };
+$('accentSw').onclick = e => { const b = e.target.closest('[data-c]'); if(b){ tema.accent = b.dataset.c; change(); } };
+$('cAccent').oninput = e => { tema.accent = e.target.value; applyTema(); saveTema(); };
+$('cOuter').oninput = e => { tema.outer = e.target.value; applyTema(); saveTema(); };
+$('cDark').oninput = e => { tema.dark = e.target.value; applyTema(); saveTema(); };
+$('themeReset').onclick = () => { tema.mode = 'auto'; tema.accent = tema.outer = tema.dark = null; change(); };
+$('themeClose').onclick = () => $('themePanel').classList.remove('open');
+$('themePanel').onclick = e => { if(e.target === $('themePanel')) $('themePanel').classList.remove('open'); };
+document.addEventListener('click', e => { if(e.target.closest('[data-theme-open]')){ syncTema(); $('themePanel').classList.add('open'); } });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') $('themePanel').classList.remove('open'); });
+applyTema();
+
+/* ===== Tag materi: pilih atau buat sendiri, dan saring di beranda ===== */
+const SUGGEST = ['Matematika','Fisika','Kimia','Biologi','Bahasa','Sejarah'];
+let selTags = [], pickNames = [];
+const sameTag = (a, b) => a.toLowerCase() === b.toLowerCase();
+function renderTagPick(){
+  pickNames = [];
+  [...tagList, ...SUGGEST, ...selTags].forEach(t => { if(!pickNames.some(x => sameTag(x, t))) pickNames.push(t); });
+  $('tagPick').innerHTML = pickNames.map((t, i) => `<button type="button" class="tg ${selTags.some(x => sameTag(x, t)) ? 'on' : ''}" data-i="${i}">${esc(t)}</button>`).join('');
+}
+function addTag(raw){
+  const t = raw.trim().replace(/\s+/g, ' ').slice(0, 24);
+  if(!t) return;
+  const canon = pickNames.find(x => sameTag(x, t)) || t;
+  if(!selTags.some(x => sameTag(x, canon))) selTags.push(canon);
+  renderTagPick();
+}
+function openEditor(){
+  status(''); selTags = []; $('newTag').value = '';
+  renderTagPick(); $('editor').classList.add('open');
+}
+$('tagPick').onclick = e => {
+  const b = e.target.closest('[data-i]'); if(!b) return;
+  const t = pickNames[+b.dataset.i], k = selTags.findIndex(x => sameTag(x, t));
+  if(k > -1) selTags.splice(k, 1); else selTags.push(t);
+  renderTagPick();
+};
+$('newTag').onkeydown = e => { if(e.key === 'Enter'){ e.preventDefault(); addTag($('newTag').value); $('newTag').value = ''; } };
+$('newTag').oninput = e => {
+  if(!e.target.value.includes(',')) return;
+  const parts = e.target.value.split(','); const last = parts.pop();
+  parts.forEach(addTag); e.target.value = last;
+};
+$('tagBar').onclick = e => {
+  const b = e.target.closest('[data-t]'); if(!b) return;
+  const i = +b.dataset.t; activeTag = i < 0 ? null : tagList[i]; renderHome();
+};
+
+route();
+</script>
+</body>
+</html>
